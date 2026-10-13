@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackjack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>Blackjack</h1>
+    <div class="balance"><span>Balance</span><strong id="balance">$2,500</strong></div>
+    <div class="top-actions">
+      <button class="btn small" id="rulesBtn" type="button">Rules</button>
+      <button class="btn small" id="newBtn" type="button">New game</button>
+    </div>
+  </header>
+
+  <main class="table" id="table">
+    <div class="shoe" aria-hidden="true">
+      <div class="back-stack"><div class="back"></div><div class="back"></div><div class="back"></div></div>
+      <span id="shoeCount">312 cards</span>
+    </div>
+
+    <section class="seat" aria-label="Dealer">
+      <div class="seat-head"><span class="seat-name">Dealer</span><span class="pill" id="dealerTotal"></span></div>
+      <div class="cards" id="dealerCards"></div>
+    </section>
+
+    <div class="center">
+      <svg class="arc" viewBox="0 0 800 130" aria-hidden="true">
+        <defs>
+          <path id="arc1" d="M 40 30 Q 400 120 760 30"/>
+          <path id="arc2" d="M 130 78 Q 400 150 670 78"/>
+        </defs>
+        <text class="t1"><textPath href="#arc1" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text>
+        <text class="t2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">DEALER STANDS ON ALL 17S. INSURANCE PAYS 2 TO 1</textPath></text>
+      </svg>
+      <div class="banner" id="banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <section class="seat" aria-label="Your hands">
+      <div class="betspot" id="betspot">
+        <div class="stack" id="spotStack"></div>
+        <div class="amt" id="spotAmt"></div>
+        <div class="hint" id="spotHint">Place your bet</div>
+      </div>
+      <div class="hands" id="hands"></div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <div class="panel" id="betPanel">
+      <div class="rack" id="rack" role="group" aria-label="Add chips to your bet"></div>
+      <div class="bet-group">
+        <div class="readout"><span>Bet</span><strong id="betReadout">$0</strong></div>
+        <button class="btn" id="clearBtn" type="button">Clear</button>
+        <button class="btn primary" id="dealBtn" type="button">Deal</button>
+      </div>
+    </div>
+
+    <div class="panel" id="actionPanel" hidden>
+      <div class="actions">
+        <button class="btn" id="hitBtn" type="button" aria-keyshortcuts="H">Hit <kbd>H</kbd></button>
+        <button class="btn primary" id="standBtn" type="button" aria-keyshortcuts="S">Stand <kbd>S</kbd></button>
+        <button class="btn" id="doubleBtn" type="button" aria-keyshortcuts="D">Double <kbd>D</kbd></button>
+        <button class="btn" id="splitBtn" type="button" aria-keyshortcuts="P">Split <kbd>P</kbd></button>
+        <button class="btn" id="surrenderBtn" type="button" aria-keyshortcuts="U">Surrender <kbd>U</kbd></button>
+      </div>
+    </div>
+
+    <div class="panel" id="insPanel" hidden>
+      <div class="ins-text" id="insText">Dealer shows an ace. Take insurance?</div>
+      <div class="actions">
+        <button class="btn primary" id="insYes" type="button">Take insurance</button>
+        <button class="btn" id="insNo" type="button">No insurance</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<dialog id="rulesDlg">
+  <h2>House rules</h2>
+  <ul>
+    <li>Six decks, reshuffled when about three quarters of the shoe has been dealt.</li>
+    <li>Table limits are $5 to $500 per hand.</li>
+    <li>Blackjack pays 3 to 2. A tie is a push and your bet is returned.</li>
+    <li>Dealer stands on all 17s, including soft 17. The dealer checks for blackjack when showing an ace or a ten-value card.</li>
+    <li>Double down on any first two cards, including after a split.</li>
+    <li>Split any two cards of equal value, up to four hands. Split aces receive one card each and cannot be resplit. A 21 after a split pays 1 to 1, not 3 to 2.</li>
+    <li>Insurance is offered when the dealer shows an ace. It costs half your bet and pays 2 to 1.</li>
+    <li>Late surrender: give up half your bet on your first two cards, before splitting, if the dealer does not have blackjack.</li>
+    <li>Your balance is saved in this browser. Play money only.</li>
+  </ul>
+  <div class="dlg-actions"><button class="btn primary" id="rulesClose" type="button">Got it</button></div>
+</dialog>
+
+<dialog id="resetDlg">
+  <h2 id="resetTitle">Start a new game?</h2>
+  <p id="resetText">Your balance will reset to $2,500.</p>
+  <div class="dlg-actions">
+    <button class="btn" id="resetCancel" type="button">Cancel</button>
+    <button class="btn primary" id="resetOk" type="button">Start over</button>
+  </div>
+</dialog>
+
+<script src="game.js"></script>
+</body>
+</html>
