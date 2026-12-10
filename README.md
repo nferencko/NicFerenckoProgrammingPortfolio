@@ -4,6 +4,15 @@ The projects in this portfolio are among the most interesting I've worked on.  I
 
 **[View my resume (PDF)](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Nicholas_Ferencko_Resume.pdf)**
 
+## FoodForge (Node.js / JavaScript)
+
+- With two partners, we built [FoodForge](https://github.com/Henry-theBinaryBuddies/FoodForge), a 5-service microservices recipe application. A user picks the ingredients they have, optional macro goals, and food preferences (cuisine, diet, flavor). FoodForge finds matching recipes in its SQLite database, and an AI agent can generate a new recipe from those ingredients that respects the user's diets, with nutrition calculated from real USDA data. Users can save, edit, and delete their own recipes in a Recipe Library.
+- **My Role on This Project:** I designed and wrote three of the five services:
+  - The [API Gateway](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/api-gateway), the single public entry point that routes requests to the internal services, adds the internal API key, and runs health checks with 502/503/504 fault handling.
+  - The [Nutrition Service](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/nutrition-service), which wraps the external USDA FoodData Central API with an in-memory cache to compute per-serving macronutrients.
+  - The [AI Agent Service](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/ai-agent-service), which generates recipe drafts using Groq tool calling (`searchRecipes`, `getIngredientNutrition`), Zod schema validation, up to 3 self-correction retries, timeout/cancellation guardrails, and a deterministic mock mode for testing.
+- My teammates built the React frontend and the recipe service with its SQLite database. My services are covered by 26 automated unit tests.
+
 ## Trivia Maze Game (Java)
 
 - With two partners, we designed and wrote a [Trivia Maze GUI application](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/tree/main/TriviaMazeGame).  In this program, a player navigates their way through a maze of closed and locked doors in an attempt ot reach the exit room.  To open a closed door, the user must correctly answer a trivia question.  If they answer incorrectly, the closed door is locked forever.  A player wins the game if they reach the exit. A player loses if all possible paths to the exit room are permanently blocked.
@@ -19,15 +28,6 @@ The projects in this portfolio are among the most interesting I've worked on.  I
 
 - With three partners, I designed and wrote a program to run several different Monte Carlo probability simulations.  In this program, the user could choose from a menu of experiments (e.g. Monty Hall simulation, card simulations, or picking marbles from a bag ).  Then, the experiment would be run several times with the results recorded.  The program would output the experimental results along with the theoretical results for comparison.
 - **My Role on This Project:** In this project, I wrote the main menu (driver) along with the card simulations.  In my card simulations, I was able to reuse many of the classes I had written for the BlackJack game. Specifically, the classes I wrote in this project were [BlackJackHand.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/BlackJackHand.java), [Card.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/Card.java), [CardMenu.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/CardMenu.java), [CardSimulations.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/CardSimulations.java), [DeckOfCards.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/DeckOfCards.java), [MainMenu.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/MainMenu.java), and [PokerHand.java](https://github.com/nferencko/NicFerenckoProgrammingPortfolio/blob/main/Probability%20Simulator/src/PokerHand.java).
-
-## FoodForge (Node.js / JavaScript)
-
-- With two partners, we built [FoodForge](https://github.com/Henry-theBinaryBuddies/FoodForge), a 5-service microservices recipe application. A user picks the ingredients they have, optional macro goals, and food preferences (cuisine, diet, flavor). FoodForge finds matching recipes in its SQLite database, and an AI agent can generate a new recipe from those ingredients that respects the user's diets, with nutrition calculated from real USDA data. Users can save, edit, and delete their own recipes in a Recipe Library.
-- **My Role on This Project:** I designed and wrote three of the five services:
-  - The [API Gateway](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/api-gateway), the single public entry point that routes requests to the internal services, adds the internal API key, and runs health checks with 502/503/504 fault handling.
-  - The [Nutrition Service](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/nutrition-service), which wraps the external USDA FoodData Central API with an in-memory cache to compute per-serving macronutrients.
-  - The [AI Agent Service](https://github.com/Henry-theBinaryBuddies/FoodForge/tree/master/backend/ai-agent-service), which generates recipe drafts using Groq tool calling (`searchRecipes`, `getIngredientNutrition`), Zod schema validation, up to 3 self-correction retries, timeout/cancellation guardrails, and a deterministic mock mode for testing.
-- My teammates built the React frontend and the recipe service with its SQLite database. My services are covered by 26 automated unit tests.
 
 ## a05-InBetweenHand (C++)
 
